@@ -1,0 +1,5 @@
+#!/bin/sh
+# 设置或修改「记账」的网页登录密码。改完后所有设备需要重新登录。
+set -e
+cd /opt/ledger
+runuser -u ledger -- env LEDGER_DB=/var/lib/ledger/ledger.db /usr/bin/node --no-warnings /opt/ledger/server.js passwd

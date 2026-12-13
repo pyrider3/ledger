@@ -1,0 +1,12 @@
+{
+  "name": "ledger",
+  "version": "1.0.0",
+  "description": "单人自托管记账：Claude 来记，网页只当仪表盘",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "preview": "node scripts/build-preview.js",
+    "test": "node scripts/test-core.js"
+  }
+}

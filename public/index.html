@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>记账</title>
+<meta name="claude:search" content="一个以聊天为主的记账仪表盘：平时对 Claude 说一句话就记好一笔，这个页面负责看。最上面一句话说清这个月的情况（每天还能花多少、比上月同期多花还是少花），接着是一张随手机倾斜晃动的液体卡片，液面高度就是本月预算还剩多少；下面是最大一笔、最常花在、日均三张高光，叠成一叠的待确认（右滑确认，也能全部确认），累计花销曲线（周 / 月 / 年切换，手指划着看每一天，和上一期、预算线对比），分类条（点一类在原地展开明细），每格写着金额的热力日历（点某天在原地展开）、账户卡包和净资产、近六个月趋势和按天分组的流水。米白底配粉彩色块，黄色只给剩余预算，红色只给超支。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="记账">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="top" id="top">
+    <button class="mon" id="monBtn" type="button" aria-label="换月份"><b id="monT"></b><small id="monY"></small></button>
+    <div class="top-r">
+      <button class="ib" id="prevM" aria-label="上个月">‹</button>
+      <button class="ib" id="nextM" aria-label="下个月">›</button>
+      <button class="menub" id="menuBtn" type="button" aria-label="菜单"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg><b id="revDot"></b></button>
+    </div>
+  </header>
+  <main id="main"></main>
+  <button class="fab" id="fab" type="button" aria-label="记一笔"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>记一笔</span></button>
+</div>
+<div id="modal"></div>
+<div id="toast" role="status"></div>
+<div id="dbg" hidden></div>
+<script src="core.js"></script>
+<script src="icons.js"></script>
+<script src="motion.js"></script>
+<script src="wallet.js"></script>
+<script src="home.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

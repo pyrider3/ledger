@@ -1,0 +1,21 @@
+[Unit]
+Description=记账（单人记账，和「规划」独立）
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ledger
+Group=ledger
+WorkingDirectory=/opt/ledger
+Environment=HOST=127.0.0.1 PORT=3100 LEDGER_DB=/var/lib/ledger/ledger.db
+ExecStart=/usr/bin/node --no-warnings server.js
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/ledger
+
+[Install]
+WantedBy=multi-user.target

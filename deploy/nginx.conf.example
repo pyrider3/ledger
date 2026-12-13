@@ -1,0 +1,25 @@
+# 记账挂在已有站点的 /account 下（放进 server { ... } 里）。服务只听 127.0.0.1:3100。
+    location = /account { return 301 /account/; }
+    # MCP 用请求头带令牌（Authorization: Bearer）
+    location = /account/mcp {
+        proxy_pass http://127.0.0.1:3100/mcp;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        client_max_body_size 2m;
+    }
+    # 旧式地址里带令牌的 MCP：不记访问日志
+    location ^~ /account/mcp/ {
+        access_log off;
+        proxy_pass http://127.0.0.1:3100/mcp/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        client_max_body_size 2m;
+    }
+    location ^~ /account/ {
+        proxy_pass http://127.0.0.1:3100/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_redirect / /account/;
+        proxy_cookie_path / /account/;
+        client_max_body_size 20m;
+    }

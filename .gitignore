@@ -1,0 +1,10 @@
+# 本地数据、数据库和密钥，绝不提交
+data/
+*.db
+*.db-wal
+*.db-shm
+secrets.json
+node_modules/
+dist/
+/index.html
+.DS_Store
